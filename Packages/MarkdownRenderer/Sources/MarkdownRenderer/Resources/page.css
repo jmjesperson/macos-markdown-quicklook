@@ -5,8 +5,21 @@
 html { background-color: #ffffff; }
 @media (prefers-color-scheme: dark) { html { background-color: #0d1117; } }
 body { margin: 0; }
-.markdown-body { box-sizing: border-box; min-width: 200px; max-width: 980px; margin: 0 auto; padding: 32px; }
+/* Fills the window, unlike GitHub's 980px column, so a wider window shows more of a wide table
+   (openspec/changes/full-width-preview, design decision 1). */
+.markdown-body { box-sizing: border-box; min-width: 200px; padding: 32px; }
 @media (max-width: 767px) { .markdown-body { padding: 16px; } }
+
+/* Tables and code blocks scroll sideways when wide. macOS hides overlay scrollbars until you scroll,
+   so a wide table looked clipped. Styling ::-webkit-scrollbar makes WebKit draw a classic scrollbar,
+   shown whenever the content overflows (design decision 2). */
+.markdown-body table::-webkit-scrollbar, .markdown-body pre::-webkit-scrollbar { height: 12px; }
+.markdown-body table::-webkit-scrollbar-track, .markdown-body pre::-webkit-scrollbar-track { background: transparent; }
+.markdown-body table::-webkit-scrollbar-thumb, .markdown-body pre::-webkit-scrollbar-thumb {
+  background-color: var(--borderColor-default); background-clip: padding-box;
+  border: 3px solid transparent; border-radius: 6px;
+}
+.markdown-body table::-webkit-scrollbar-thumb:hover, .markdown-body pre::-webkit-scrollbar-thumb:hover { background-color: var(--fgColor-muted); }
 
 /* Mentions, issue references and commit SHAs: styled as GitHub styles them, but not links. */
 .markdown-body .user-mention, .markdown-body .team-mention { font-weight: var(--base-text-weight-semibold, 600); color: var(--fgColor-default); }
