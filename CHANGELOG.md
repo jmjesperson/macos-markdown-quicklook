@@ -4,6 +4,11 @@ All notable changes to MarkdownQuicklook are recorded here. The format follows [
 
 ## [Unreleased]
 
+### Changed
+
+- The preview now fills the Quick Look window's width instead of stopping at 980px, so widening the window shows more of a wide table.
+- Wide tables and code blocks always show a horizontal scrollbar. Before, macOS hid it until you scrolled, so the table looked cut off.
+
 ## [0.1.1] - 2026-11-19
 
 ### Fixed

@@ -40,7 +40,7 @@ What GitHub renders in a `.md` file, element by element, and what this Quick Loo
 | Ordered lists | `1.` | Yes [B] | v1 | |
 | Nested lists | indented items | Yes [B] | v1 | |
 | Task lists | `- [ ]`, `- [x]` | Yes [B] | v1 | Checkboxes are read-only, as in a GitHub file view. |
-| Tables | pipe tables with alignment | Yes [A] | v1 | GFM extension in cmark-gfm. |
+| Tables | pipe tables with alignment | Yes [A] | v1 | GFM extension in cmark-gfm. A wide table scrolls sideways as on GitHub, but always shows its scrollbar. The page fills the window instead of GitHub's 980px column. |
 
 ## Code
 
